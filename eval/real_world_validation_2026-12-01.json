@@ -1,0 +1,1236 @@
+{
+ "date": "2026-12-01",
+ "settings": {
+  "embedding_model": "intfloat/multilingual-e5-base",
+  "llm_model": "openai/gpt-oss-120b",
+  "vision_model": "qwen/qwen3.8-27b",
+  "vision_mode": "background",
+  "ocr_enabled": true,
+  "ocr_engine": "auto",
+  "ocr_languages": "ara+eng",
+  "table_strategy": "auto",
+  "image_max_per_lecture": 40
+ },
+ "lectures": {
+  "ann": {
+   "file": "08  ANN.pdf",
+   "pages": 41,
+   "tables_comparison": {
+    "text_raw_pages": [
+     2,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     15,
+     21,
+     22,
+     23,
+     25,
+     26,
+     29,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "lines": {
+     "tables": 16,
+     "pages": [
+      27,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+     ],
+     "shapes": [
+      "p27:3x5(lines)",
+      "p33:4x3(lines)",
+      "p34:4x3(lines)",
+      "p34:1x6(lines)",
+      "p35:4x3(lines)",
+      "p35:2x6(lines)",
+      "p36:4x3(lines)",
+      "p36:3x6(lines)",
+      "p37:4x3(lines)",
+      "p37:4x6(lines)",
+      "p38:4x3(lines)",
+      "p38:5x6(lines)",
+      "p39:4x3(lines)",
+      "p39:6x6(lines)",
+      "p40:4x3(lines)",
+      "p40:7x6(lines)"
+     ]
+    },
+    "text": {
+     "tables": 2,
+     "pages": [
+      9,
+      34
+     ],
+     "shapes": [
+      "p9:3x2(text)",
+      "p34:6x3(text)"
+     ]
+    },
+    "auto": {
+     "tables": 17,
+     "pages": [
+      9,
+      27,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+     ],
+     "shapes": [
+      "p9:3x2(text)",
+      "p27:3x5(lines)",
+      "p33:4x3(lines)",
+      "p34:4x3(lines)",
+      "p34:1x6(lines)",
+      "p35:4x3(lines)",
+      "p35:2x6(lines)",
+      "p36:4x3(lines)",
+      "p36:3x6(lines)",
+      "p37:4x3(lines)",
+      "p37:4x6(lines)",
+      "p38:4x3(lines)",
+      "p38:5x6(lines)",
+      "p39:4x3(lines)",
+      "p39:6x6(lines)",
+      "p40:4x3(lines)",
+      "p40:7x6(lines)"
+     ]
+    }
+   },
+   "tables_comparison_seconds": 6.5,
+   "processing_seconds": 6.9,
+   "chat_ready_seconds": 23.7,
+   "chunks_at_upload": {
+    "text": 40,
+    "table": 17,
+    "image_description": 13
+   },
+   "empty_pages_after_ocr": [],
+   "ocr": {
+    "status": "no_text_found",
+    "pages": [],
+    "failed_pages": [
+     11
+    ],
+    "languages": "ara+eng",
+    "engine": "tesseract-cli"
+   },
+   "images": {
+    "found": 16,
+    "saved": 16,
+    "skipped_small": 5,
+    "skipped_repeated": 0,
+    "skipped_full_page": 0,
+    "skipped_limit": 0,
+    "vector_figures": 0,
+    "failed": 0,
+    "vision": {
+     "described": 0,
+     "cached": 16,
+     "pending": 0,
+     "deferred": 0,
+     "skipped": 0,
+     "failed": 0,
+     "reason": null,
+     "quota_exhausted": false,
+     "retry_after_seconds": null
+    },
+    "status": "done",
+    "chunks": 13
+   },
+   "question_during_job": {
+    "job_status_when_asked": "done",
+    "question": "What is an epoch in the learning algorithm?",
+    "seconds": 2.3,
+    "error": null,
+    "answered": true,
+    "pages": [
+     21
+    ]
+   },
+   "vision_job": {
+    "job_id": "79f3b5efaef24b94a7cf2cbff607b36a",
+    "lecture_id": "ann",
+    "status": "done",
+    "total": 0,
+    "done": 0,
+    "described": 0,
+    "cached": 0,
+    "failed": 0,
+    "skipped": 0,
+    "deferred": 0,
+    "chunks_indexed": 0,
+    "retry_after_seconds": null,
+    "queued_at": 1796143508.9092517,
+    "started_at": null,
+    "finished_at": 1796143508.9092517,
+    "error": null,
+    "wall_seconds": 2.3,
+    "seconds_per_new_description": null,
+    "kinds": {}
+   },
+   "questions": [
+    {
+     "id": "ann01",
+     "page_hit_top5": true,
+     "best_distance": 0.123,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "text",
+      "text",
+      "table"
+     ],
+     "seconds": 2.0,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      21
+     ],
+     "cited_types": [
+      "text"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "ann02",
+     "page_hit_top5": true,
+     "best_distance": 0.12,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "seconds": 1.8,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      33,
+      35
+     ],
+     "cited_types": [
+      "text",
+      "text"
+     ],
+     "keys_ok": false,
+     "cites_gold": true
+    },
+    {
+     "id": "ann03",
+     "page_hit_top5": true,
+     "best_distance": 0.136,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "table",
+      "text",
+      "text",
+      "text"
+     ],
+     "seconds": 1.5,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      27
+     ],
+     "cited_types": [
+      "table"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "ann04",
+     "page_hit_top5": true,
+     "best_distance": 0.126,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "seconds": 1.4,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      32,
+      33
+     ],
+     "cited_types": [
+      "text",
+      "text"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "ann05",
+     "page_hit_top5": false,
+     "best_distance": 0.208,
+     "passed_gate": true,
+     "top5_types": [
+      "image_description",
+      "table",
+      "table",
+      "table",
+      "table"
+     ],
+     "seconds": 1.3,
+     "error": null,
+     "insufficient": true,
+     "cited_pages": [],
+     "cited_types": [],
+     "keys_ok": false,
+     "cites_gold": false
+    }
+   ],
+   "finished_at": "2026-12-01 18:45:50"
+  },
+  "scan_ann_ar": {
+   "file": "qtyqqfst3inivizr3e06_signature_efccbed636e4ae5634f417f7dac0e097.pdf",
+   "pages": 16,
+   "tables_comparison": {
+    "text_raw_pages": [],
+    "lines": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    },
+    "text": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    },
+    "auto": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    }
+   },
+   "tables_comparison_seconds": 2.1,
+   "processing_seconds": 89.5,
+   "chat_ready_seconds": 96.5,
+   "chunks_at_upload": {
+    "ocr": 16,
+    "image_description": 10
+   },
+   "empty_pages_after_ocr": [],
+   "ocr": {
+    "status": "done",
+    "pages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "failed_pages": [],
+    "languages": "ara+eng",
+    "engine": "tesseract-cli"
+   },
+   "images": {
+    "found": 56,
+    "saved": 40,
+    "skipped_small": 687,
+    "skipped_repeated": 14,
+    "skipped_full_page": 22,
+    "skipped_limit": 2,
+    "vector_figures": 12,
+    "failed": 0,
+    "vision": {
+     "described": 0,
+     "cached": 28,
+     "pending": 12,
+     "deferred": 0,
+     "skipped": 0,
+     "failed": 0,
+     "reason": null,
+     "quota_exhausted": false,
+     "retry_after_seconds": null
+    },
+    "status": "done",
+    "chunks": 10
+   },
+   "question_during_job": {
+    "job_status_when_asked": "running",
+    "question": "ما هي الشبكات العصبية الاصطناعية؟",
+    "seconds": 1.8,
+    "error": null,
+    "answered": true,
+    "pages": [
+     4
+    ]
+   },
+   "vision_job": {
+    "job_id": "39cca187b5e04878808b0a508dd6e163",
+    "lecture_id": "scan_ann_ar",
+    "status": "done",
+    "total": 12,
+    "done": 12,
+    "described": 11,
+    "cached": 0,
+    "failed": 1,
+    "skipped": 0,
+    "deferred": 0,
+    "chunks_indexed": 14,
+    "retry_after_seconds": null,
+    "queued_at": 1796143648.6615598,
+    "started_at": 1796143648.665573,
+    "finished_at": 1796143876.672777,
+    "error": null,
+    "wall_seconds": 230.0,
+    "seconds_per_new_description": 20.9,
+    "kinds": {
+     "failed": 1,
+     "decorative": 7,
+     "diagram": 2,
+     "photo": 1,
+     "screenshot": 1
+    }
+   },
+   "questions": [
+    {
+     "id": "scan01",
+     "page_hit_top5": true,
+     "best_distance": 0.096,
+     "passed_gate": true,
+     "top5_types": [
+      "ocr",
+      "ocr",
+      "ocr",
+      "image_description",
+      "image_description"
+     ],
+     "seconds": 1.7,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      4
+     ],
+     "cited_types": [
+      "ocr"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "scan02",
+     "page_hit_top5": true,
+     "best_distance": 0.113,
+     "passed_gate": true,
+     "top5_types": [
+      "ocr",
+      "ocr",
+      "ocr",
+      "ocr",
+      "ocr"
+     ],
+     "seconds": 2.2,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      3
+     ],
+     "cited_types": [
+      "ocr"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "scan03",
+     "page_hit_top5": true,
+     "best_distance": 0.174,
+     "passed_gate": true,
+     "top5_types": [
+      "image_description",
+      "image_description",
+      "image_description",
+      "ocr",
+      "image_description"
+     ],
+     "seconds": 1.6,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      7,
+      10
+     ],
+     "cited_types": [
+      "image_description",
+      "image_description"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "scan04",
+     "page_hit_top5": false,
+     "best_distance": 0.15,
+     "passed_gate": true,
+     "top5_types": [
+      "image_description",
+      "ocr",
+      "ocr",
+      "image_description",
+      "ocr"
+     ],
+     "seconds": 2.4,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      5
+     ],
+     "cited_types": [
+      "ocr"
+     ],
+     "keys_ok": false,
+     "cites_gold": false
+    },
+    {
+     "id": "scan05",
+     "page_hit_top5": false,
+     "best_distance": 0.247,
+     "passed_gate": false,
+     "top5_types": [
+      "image_description",
+      "image_description",
+      "image_description",
+      "image_description",
+      "ocr"
+     ],
+     "seconds": 0.1,
+     "error": null,
+     "insufficient": true,
+     "cited_pages": [],
+     "cited_types": [],
+     "keys_ok": false,
+     "cites_gold": false
+    }
+   ],
+   "finished_at": "2026-12-01 18:51:57"
+  },
+  "ml_intro": {
+   "file": "random-170319105652.pdf",
+   "pages": 94,
+   "tables_comparison": {
+    "text_raw_pages": [
+     3,
+     16,
+     17,
+     22,
+     23,
+     25,
+     35,
+     57,
+     64,
+     65,
+     68,
+     69,
+     72,
+     74,
+     78,
+     82,
+     86,
+     87,
+     88,
+     89,
+     90
+    ],
+    "lines": {
+     "tables": 1,
+     "pages": [
+      68
+     ],
+     "shapes": [
+      "p68:1x2(lines)"
+     ]
+    },
+    "text": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    },
+    "auto": {
+     "tables": 1,
+     "pages": [
+      68
+     ],
+     "shapes": [
+      "p68:1x2(lines)"
+     ]
+    }
+   },
+   "tables_comparison_seconds": 6.2,
+   "processing_seconds": 24.7,
+   "chat_ready_seconds": 36.9,
+   "chunks_at_upload": {
+    "ocr": 3,
+    "text": 68,
+    "table": 1,
+    "image_description": 7
+   },
+   "empty_pages_after_ocr": [
+    4
+   ],
+   "ocr": {
+    "status": "done",
+    "pages": [
+     1,
+     7,
+     83
+    ],
+    "failed_pages": [
+     4,
+     29,
+     47
+    ],
+    "languages": "ara+eng",
+    "engine": "tesseract-cli"
+   },
+   "images": {
+    "found": 59,
+    "saved": 40,
+    "skipped_small": 1,
+    "skipped_repeated": 0,
+    "skipped_full_page": 2,
+    "skipped_limit": 19,
+    "vector_figures": 36,
+    "failed": 0,
+    "vision": {
+     "described": 0,
+     "cached": 10,
+     "pending": 30,
+     "deferred": 0,
+     "skipped": 0,
+     "failed": 0,
+     "reason": null,
+     "quota_exhausted": false,
+     "retry_after_seconds": null
+    },
+    "status": "done",
+    "chunks": 7
+   },
+   "question_during_job": {
+    "job_status_when_asked": "running",
+    "question": "ما هو تعلم الآلة؟",
+    "seconds": 3.1,
+    "error": null,
+    "answered": true,
+    "pages": [
+     3,
+     3
+    ]
+   },
+   "vision_job": {
+    "job_id": "29c33d39198f4edaa6393991d72b6a73",
+    "lecture_id": "ml_intro",
+    "status": "quota_exhausted",
+    "total": 30,
+    "done": 30,
+    "described": 22,
+    "cached": 0,
+    "failed": 0,
+    "skipped": 0,
+    "deferred": 8,
+    "chunks_indexed": 28,
+    "retry_after_seconds": 1196,
+    "queued_at": 1796144476.0315843,
+    "started_at": 1796144476.0315843,
+    "finished_at": 1796144947.6957996,
+    "error": "The vision provider's quota is used up; try again in about 20 min.",
+    "wall_seconds": 473.2,
+    "seconds_per_new_description": 21.5,
+    "kinds": {
+     "chart": 12,
+     "diagram": 6,
+     "screenshot": 1,
+     "decorative": 1,
+     "photo": 1,
+     "other": 1,
+     "deferred": 8
+    }
+   },
+   "questions": [
+    {
+     "id": "ml01",
+     "page_hit_top5": true,
+     "best_distance": 0.14,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "image_description",
+      "text",
+      "text",
+      "text"
+     ],
+     "seconds": 2.1,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      3,
+      3
+     ],
+     "cited_types": [
+      "text",
+      "image_description"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "ml02",
+     "page_hit_top5": true,
+     "best_distance": 0.189,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "image_description",
+      "text",
+      "image_description"
+     ],
+     "seconds": 1.9,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      68
+     ],
+     "cited_types": [
+      "text"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "ml03",
+     "page_hit_top5": true,
+     "best_distance": 0.13,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "seconds": 2.0,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      65,
+      88
+     ],
+     "cited_types": [
+      "text",
+      "text"
+     ],
+     "keys_ok": false,
+     "cites_gold": true
+    },
+    {
+     "id": "ml04",
+     "page_hit_top5": true,
+     "best_distance": 0.188,
+     "passed_gate": true,
+     "top5_types": [
+      "image_description",
+      "text",
+      "text",
+      "text",
+      "image_description"
+     ],
+     "seconds": 1.2,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      43,
+      43
+     ],
+     "cited_types": [
+      "image_description",
+      "text"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "ml05",
+     "page_hit_top5": true,
+     "best_distance": 0.193,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "image_description",
+      "ocr",
+      "text",
+      "text"
+     ],
+     "seconds": 1.7,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      3
+     ],
+     "cited_types": [
+      "image_description"
+     ],
+     "keys_ok": false,
+     "cites_gold": false
+    },
+    {
+     "id": "ml06",
+     "page_hit_top5": true,
+     "best_distance": 0.187,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "ocr",
+      "text",
+      "text"
+     ],
+     "seconds": 1.8,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      83
+     ],
+     "cited_types": [
+      "ocr"
+     ],
+     "keys_ok": false,
+     "cites_gold": true
+    },
+    {
+     "id": "ml07",
+     "page_hit_top5": false,
+     "best_distance": 0.25,
+     "passed_gate": false,
+     "top5_types": [
+      "text",
+      "text",
+      "image_description",
+      "text",
+      "ocr"
+     ],
+     "seconds": 0.1,
+     "error": null,
+     "insufficient": true,
+     "cited_pages": [],
+     "cited_types": [],
+     "keys_ok": false,
+     "cites_gold": false
+    }
+   ],
+   "finished_at": "2026-12-01 19:10:03"
+  },
+  "cnn": {
+   "file": "Convlutional Neural Networks (Lect_5) (2).pdf",
+   "pages": 8,
+   "tables_comparison": {
+    "text_raw_pages": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "lines": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    },
+    "text": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    },
+    "auto": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    }
+   },
+   "tables_comparison_seconds": 2.7,
+   "processing_seconds": 1.4,
+   "chat_ready_seconds": 4.3,
+   "chunks_at_upload": {
+    "text": 8
+   },
+   "empty_pages_after_ocr": [],
+   "ocr": {
+    "status": "not_needed",
+    "pages": [],
+    "failed_pages": [],
+    "languages": null
+   },
+   "images": {
+    "found": 15,
+    "saved": 7,
+    "skipped_small": 0,
+    "skipped_repeated": 8,
+    "skipped_full_page": 0,
+    "skipped_limit": 0,
+    "vector_figures": 0,
+    "failed": 0,
+    "vision": {
+     "described": 0,
+     "cached": 0,
+     "pending": 7,
+     "deferred": 0,
+     "skipped": 0,
+     "failed": 0,
+     "reason": null,
+     "quota_exhausted": false,
+     "retry_after_seconds": null
+    },
+    "status": "done",
+    "chunks": 0
+   },
+   "question_during_job": {
+    "job_status_when_asked": "queued",
+    "question": "What are the two types of pooling?",
+    "seconds": 1.6,
+    "error": null,
+    "answered": true,
+    "pages": [
+     6
+    ]
+   },
+   "vision_job": {
+    "job_id": "b7e5e50e26be4b859b56fc4373b6e1bf",
+    "lecture_id": "cnn",
+    "status": "done",
+    "total": 7,
+    "done": 7,
+    "described": 7,
+    "cached": 0,
+    "failed": 0,
+    "skipped": 0,
+    "deferred": 0,
+    "chunks_indexed": 7,
+    "retry_after_seconds": null,
+    "queued_at": 1796144134.2704084,
+    "started_at": 1796144134.2724051,
+    "finished_at": 1796144243.0928483,
+    "error": null,
+    "wall_seconds": 109.6,
+    "seconds_per_new_description": 15.7,
+    "kinds": {
+     "diagram": 3,
+     "equation": 4
+    }
+   },
+   "questions": [
+    {
+     "id": "cnn01",
+     "page_hit_top5": true,
+     "best_distance": 0.144,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "image_description",
+      "text",
+      "text"
+     ],
+     "seconds": 1.1,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      6
+     ],
+     "cited_types": [
+      "text"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "cnn02",
+     "page_hit_top5": true,
+     "best_distance": 0.139,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "text",
+      "image_description",
+      "image_description"
+     ],
+     "seconds": 1.4,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      7
+     ],
+     "cited_types": [
+      "text"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "cnn03",
+     "page_hit_top5": true,
+     "best_distance": 0.114,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "text",
+      "image_description",
+      "text"
+     ],
+     "seconds": 2.0,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      3,
+      5,
+      7,
+      8
+     ],
+     "cited_types": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "keys_ok": true,
+     "cites_gold": true
+    },
+    {
+     "id": "cnn04",
+     "page_hit_top5": false,
+     "best_distance": 0.199,
+     "passed_gate": true,
+     "top5_types": [
+      "image_description",
+      "image_description",
+      "text",
+      "text",
+      "text"
+     ],
+     "seconds": 1.5,
+     "error": null,
+     "insufficient": true,
+     "cited_pages": [],
+     "cited_types": [],
+     "keys_ok": false,
+     "cites_gold": false
+    }
+   ],
+   "finished_at": "2026-12-01 18:57:54"
+  },
+  "dl_basics": {
+   "file": "Basics of Deep Learning (Lect_1 and Lect_2) (2).pdf",
+   "pages": 8,
+   "tables_comparison": {
+    "text_raw_pages": [
+     2,
+     3,
+     4,
+     8
+    ],
+    "lines": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    },
+    "text": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    },
+    "auto": {
+     "tables": 0,
+     "pages": [],
+     "shapes": []
+    }
+   },
+   "tables_comparison_seconds": 1.8,
+   "processing_seconds": 1.2,
+   "chat_ready_seconds": 4.2,
+   "chunks_at_upload": {
+    "text": 8
+   },
+   "empty_pages_after_ocr": [],
+   "ocr": {
+    "status": "not_needed",
+    "pages": [],
+    "failed_pages": [],
+    "languages": null
+   },
+   "images": {
+    "found": 13,
+    "saved": 5,
+    "skipped_small": 0,
+    "skipped_repeated": 8,
+    "skipped_full_page": 0,
+    "skipped_limit": 0,
+    "vector_figures": 0,
+    "failed": 0,
+    "vision": {
+     "described": 0,
+     "cached": 0,
+     "pending": 5,
+     "deferred": 0,
+     "skipped": 0,
+     "failed": 0,
+     "reason": null,
+     "quota_exhausted": false,
+     "retry_after_seconds": null
+    },
+    "status": "done",
+    "chunks": 0
+   },
+   "question_during_job": {
+    "job_status_when_asked": "queued",
+    "question": "How many layers does deep learning need at least?",
+    "seconds": 1.9,
+    "error": null,
+    "answered": true,
+    "pages": [
+     4
+    ]
+   },
+   "vision_job": {
+    "job_id": "d5f059b4928043488c6c25c3caf90732",
+    "lecture_id": "dl_basics",
+    "status": "done",
+    "total": 5,
+    "done": 5,
+    "described": 5,
+    "cached": 0,
+    "failed": 0,
+    "skipped": 0,
+    "deferred": 0,
+    "chunks_indexed": 6,
+    "retry_after_seconds": null,
+    "queued_at": 1796144280.465613,
+    "started_at": 1796144280.465613,
+    "finished_at": 1796144375.3018024,
+    "error": null,
+    "wall_seconds": 96.0,
+    "seconds_per_new_description": 19.2,
+    "kinds": {
+     "diagram": 2,
+     "equation": 3
+    }
+   },
+   "questions": [
+    {
+     "id": "dl01",
+     "page_hit_top5": true,
+     "best_distance": 0.133,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "image_description",
+      "text",
+      "image_description"
+     ],
+     "seconds": 1.7,
+     "error": null,
+     "insufficient": false,
+     "cited_pages": [
+      4
+     ],
+     "cited_types": [
+      "text"
+     ],
+     "keys_ok": false,
+     "cites_gold": true
+    },
+    {
+     "id": "dl02",
+     "page_hit_top5": true,
+     "best_distance": 0.09,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "text",
+      "image_description",
+      "text",
+      "image_description"
+     ],
+     "seconds": 1.4,
+     "error": null,
+     "insufficient": true,
+     "cited_pages": [],
+     "cited_types": [],
+     "keys_ok": false,
+     "cites_gold": false
+    },
+    {
+     "id": "dl03",
+     "page_hit_top5": false,
+     "best_distance": 0.204,
+     "passed_gate": true,
+     "top5_types": [
+      "text",
+      "image_description",
+      "text",
+      "image_description",
+      "text"
+     ],
+     "seconds": 1.1,
+     "error": null,
+     "insufficient": true,
+     "cited_pages": [],
+     "cited_types": [],
+     "keys_ok": false,
+     "cites_gold": false
+    }
+   ],
+   "finished_at": "2026-12-01 18:59:59"
+  }
+ }
+}

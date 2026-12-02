@@ -1,0 +1,24 @@
+{
+  "description": "Small evaluation set for the RAG chatbot on demo_chunks.json (Computational Models lecture). gold_chunks = chunks that contain the answer; answerable=false means the lecture does not contain the answer and the system must say so. Reference answers are written only from the chunk text.",
+  "lecture_id": "demo",
+  "questions": [
+    {"id": "en01", "language": "en", "answerable": true, "question": "Which automaton uses a stack as its temporary memory?", "gold_chunks": ["demo_0011", "demo_0018"], "reference_answer": "The Pushdown Automaton; its temporary memory is a stack (push, pop)."},
+    {"id": "en02", "language": "en", "answerable": true, "question": "Can Turing machines solve every computational problem?", "gold_chunks": ["demo_0021"], "reference_answer": "No. The Turing Machine is the most powerful known model, but there are unsolvable problems."},
+    {"id": "en03", "language": "en", "answerable": true, "question": "What distinguishes the different kinds of automata from each other?", "gold_chunks": ["demo_0011"], "reference_answer": "Their temporary memory: finite automata have none, pushdown automata have a stack, Turing machines have random access memory."},
+    {"id": "en04", "language": "en", "answerable": true, "question": "Describe the states of the elevator automaton for a 4-floor building.", "gold_chunks": ["demo_0014"], "reference_answer": "State 1 (start) = on the first floor, state 2 = second floor, state 3 = third floor, state 4 = the goal, on the fourth floor."},
+    {"id": "en05", "language": "en", "answerable": true, "question": "In the rule-based elevator system, which rule fires in scenario 1 and why?", "gold_chunks": ["demo_0015"], "reference_answer": "Rule 3, because fact 1 (on the first floor) and fact 2 (button pressed on third floor) match its antecedents; its conclusion 'go to third floor' is added to the facts."},
+    {"id": "en06", "language": "en", "answerable": true, "question": "Give an example application of pushdown automata.", "gold_chunks": ["demo_0018"], "reference_answer": "Parsers for programming languages (medium computing power)."},
+    {"id": "en07", "language": "en", "answerable": true, "question": "What is the difference between P and NP-complete problems?", "gold_chunks": ["demo_0022"], "reference_answer": "P problems are solved in polynomial time; NP-complete problems are believed to take exponential time."},
+    {"id": "en08", "language": "en", "answerable": true, "question": "What does CPU plus program memory correspond to in an automaton?", "gold_chunks": ["demo_0010"], "reference_answer": "States and transitions (CPU + Program Memory = States + Transitions)."},
+    {"id": "en09", "language": "en", "answerable": true, "question": "Order the automata from least to most powerful.", "gold_chunks": ["demo_0020"], "reference_answer": "Finite Automata (simple problems), Pushdown Automata (more complex), Turing Machine (hardest problems)."},
+    {"id": "ar01", "language": "ar", "answerable": true, "question": "ما الفرق بين finite automata و pushdown automata من حيث الذاكرة؟", "gold_chunks": ["demo_0011", "demo_0013", "demo_0018"], "reference_answer": "الـ finite automata ليس لها ذاكرة مؤقتة، أما الـ pushdown automata فذاكرتها المؤقتة stack."},
+    {"id": "ar02", "language": "ar", "answerable": true, "question": "ماذا يحدث للمعالج بعد مرور وحدة زمن من المعالجة؟", "gold_chunks": ["demo_0009"], "reference_answer": "ينتقل المعالج إلى configuration جديد (حالة جديدة)."},
+    {"id": "ar03", "language": "ar", "answerable": true, "question": "ما هو أقوى نموذج حسابي معروف؟", "gold_chunks": ["demo_0021", "demo_0019"], "reference_answer": "آلة تورنج (Turing Machine)."},
+    {"id": "ar04", "language": "ar", "answerable": true, "question": "اذكر أمثلة على تطبيقات الـ finite automaton", "gold_chunks": ["demo_0013"], "reference_answer": "المصاعد، ماكينات البيع، والمحللات المعجمية (Lexical Analyzers)."},
+    {"id": "na01", "language": "en", "answerable": false, "question": "What is gradient descent?", "gold_chunks": [], "reference_answer": "Not in the lecture."},
+    {"id": "na02", "language": "en", "answerable": false, "question": "Who invented the Turing machine and in which year?", "gold_chunks": [], "reference_answer": "Not in the lecture (the lecture never names the inventor or a year)."},
+    {"id": "na03", "language": "en", "answerable": false, "question": "Explain the pumping lemma for regular languages.", "gold_chunks": [], "reference_answer": "Not in the lecture."},
+    {"id": "na04", "language": "ar", "answerable": false, "question": "ما هي عاصمة مصر؟", "gold_chunks": [], "reference_answer": "Not in the lecture."},
+    {"id": "na05", "language": "en", "answerable": false, "question": "What will the weather be like tomorrow?", "gold_chunks": [], "reference_answer": "Not in the lecture."}
+  ]
+}

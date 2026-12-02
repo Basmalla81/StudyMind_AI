@@ -1,0 +1,24 @@
+{
+  "description": "Questions used ONLY to choose RAG_MAX_DISTANCE (scripts/calibrate_threshold.py). Kept separate from demo_eval_set.json so the threshold is not tuned on the evaluation questions. Lecture: demo_chunks.json (Computational Models).",
+  "lecture_id": "demo",
+  "relevant": [
+    {"question": "What memory does a pushdown automaton use?", "gold_chunks": ["demo_0018", "demo_0011"]},
+    {"question": "What are the course goals?", "gold_chunks": ["demo_0001"]},
+    {"question": "Which automaton has the highest computing power?", "gold_chunks": ["demo_0019", "demo_0020", "demo_0021"]},
+    {"question": "Give examples of applications of finite automata.", "gold_chunks": ["demo_0013"]},
+    {"question": "How does memory affect computational power?", "gold_chunks": ["demo_0012"]},
+    {"question": "What are P problems?", "gold_chunks": ["demo_0022"]},
+    {"question": "ما هي الحالة الابتدائية للمعالج؟", "gold_chunks": ["demo_0009"]},
+    {"question": "ما هو نوع الذاكرة المؤقتة في آلة تورنج؟", "gold_chunks": ["demo_0019", "demo_0011"]}
+  ],
+  "irrelevant": [
+    "What is the capital of France?",
+    "How does photosynthesis work in plants?",
+    "Who won the 2018 FIFA World Cup?",
+    "Explain the causes of World War I.",
+    "What is a good recipe for chocolate cake?",
+    "What is backpropagation in neural networks?",
+    "ما هي أعراض مرض السكري؟",
+    "ما هي عاصمة اليابان؟"
+  ]
+}

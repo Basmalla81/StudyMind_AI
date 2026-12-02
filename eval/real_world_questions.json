@@ -1,0 +1,40 @@
+{
+  "description": "Questions about the real lecture PDFs used for REAL_WORLD_PDF_VALIDATION_REPORT.md. The PDFs are not in the repository; pass their folder with --folder. gold_pages = original PDF pages with the evidence (from reading the lectures). keys = strings expected in a correct answer, case-insensitive (a weak automatic check; the human-score columns are the real measure). needs = which content type holds the evidence.",
+  "lectures": [
+    {"lecture_id": "ann", "file": "08  ANN.pdf", "language": "English", "notes": "41 slides, ruled tables (perceptron truth/weight tables), many figures"},
+    {"lecture_id": "scan_ann_ar", "file": "qtyqqfst3inivizr3e06_signature_efccbed636e4ae5634f417f7dac0e097.pdf", "language": "Arabic (+English terms)", "notes": "16 slides with NO text layer (slides stored as images): needs OCR"},
+    {"lecture_id": "ml_intro", "file": "random-170319105652.pdf", "language": "Mixed (Arabic + English)", "notes": "94 slides, Arabic intro/outro, English body, picture slides"},
+    {"lecture_id": "cnn", "file": "Convlutional Neural Networks (Lect_5) (2).pdf", "language": "English", "notes": "8 pages of notes with figures"},
+    {"lecture_id": "dl_basics", "file": "Basics of Deep Learning (Lect_1 and Lect_2) (2).pdf", "language": "English", "notes": "8 pages of notes with figures"}
+  ],
+  "questions": [
+    {"id": "ann01", "lecture_id": "ann", "needs": "text", "answerable": true, "question": "What is an epoch in the learning algorithm?", "gold_pages": [21], "keys": ["entire training set"]},
+    {"id": "ann02", "lecture_id": "ann", "needs": "table", "answerable": true, "question": "In the perceptron learning rule example for the OR gate, what is the target t when X1 = 0 and X2 = 0?", "gold_pages": [33, 34, 35, 36, 37, 38, 39, 40], "keys": ["-1"]},
+    {"id": "ann03", "lecture_id": "ann", "needs": "table", "answerable": true, "question": "According to the table of non-linearly separable problems, what types of decision regions can a two-layer structure form?", "gold_pages": [27], "keys": ["convex"]},
+    {"id": "ann04", "lecture_id": "ann", "needs": "text", "answerable": true, "question": "What learning rate is used in the perceptron learning rule example?", "gold_pages": [33, 34, 35, 36, 37, 38, 39, 40], "keys": ["0.1"]},
+    {"id": "ann05", "lecture_id": "ann", "needs": "none", "answerable": false, "question": "How does the Adam optimizer compute its momentum terms?", "gold_pages": [], "keys": []},
+
+    {"id": "scan01", "lecture_id": "scan_ann_ar", "needs": "ocr", "answerable": true, "question": "ما هي الشبكات العصبية الاصطناعية؟", "gold_pages": [4, 5], "keys": ["خوارزميات"]},
+    {"id": "scan02", "lecture_id": "scan_ann_ar", "needs": "ocr", "answerable": true, "question": "مما تتكون الخلية العصبية؟", "gold_pages": [3], "keys": ["axon"]},
+    {"id": "scan03", "lecture_id": "scan_ann_ar", "needs": "ocr", "answerable": true, "question": "What are the layers of an artificial neural network?", "gold_pages": [7], "keys": ["input", "hidden", "output"]},
+    {"id": "scan04", "lecture_id": "scan_ann_ar", "needs": "ocr+image_description", "answerable": true, "question": "ما هي تطبيقات الشبكات العصبية المذكورة في المحاضرة؟", "gold_pages": [8], "keys": ["Chatbot"]},
+    {"id": "scan05", "lecture_id": "scan_ann_ar", "needs": "none", "answerable": false, "question": "What is the formula of the softmax function?", "gold_pages": [], "keys": []},
+
+    {"id": "ml01", "lecture_id": "ml_intro", "needs": "text", "answerable": true, "question": "ما هو تعلم الآلة؟", "gold_pages": [3], "keys": ["models"]},
+    {"id": "ml02", "lecture_id": "ml_intro", "needs": "table", "answerable": true, "question": "In the confusion matrix, what are positive cases that the model predicted as negative called?", "gold_pages": [68], "keys": ["False Negative"]},
+    {"id": "ml03", "lecture_id": "ml_intro", "needs": "text", "answerable": true, "question": "How should the data be split into training, validation and testing sets?", "gold_pages": [65, 88], "keys": ["60%"]},
+    {"id": "ml04", "lecture_id": "ml_intro", "needs": "text", "answerable": true, "question": "In the decision tree example, which attribute is tested first?", "gold_pages": [43], "keys": ["Credit"]},
+    {"id": "ml05", "lecture_id": "ml_intro", "needs": "ocr", "answerable": true, "question": "من هو مقدم المحاضرة؟", "gold_pages": [1], "keys": ["القنيعير"]},
+    {"id": "ml06", "lecture_id": "ml_intro", "needs": "ocr+image_description", "answerable": true, "question": "Which cheat-sheet is shown to help choose a machine learning algorithm?", "gold_pages": [83], "keys": ["scikit-learn"]},
+    {"id": "ml07", "lecture_id": "ml_intro", "needs": "none", "answerable": false, "question": "What is the capital of Egypt?", "gold_pages": [], "keys": []},
+
+    {"id": "cnn01", "lecture_id": "cnn", "needs": "text", "answerable": true, "question": "What are the two types of pooling?", "gold_pages": [6], "keys": ["max", "average"]},
+    {"id": "cnn02", "lecture_id": "cnn", "needs": "text", "answerable": true, "question": "What does each convolution filter produce?", "gold_pages": [7], "keys": ["map"]},
+    {"id": "cnn03", "lecture_id": "cnn", "needs": "text+image_description", "answerable": true, "question": "What does the pooling layer do to the features found by the convolution layer?", "gold_pages": [3, 6], "keys": ["downsample"]},
+    {"id": "cnn04", "lecture_id": "cnn", "needs": "none", "answerable": false, "question": "What dropout rate is used in the lecture's CNN?", "gold_pages": [], "keys": []},
+
+    {"id": "dl01", "lecture_id": "dl_basics", "needs": "text", "answerable": true, "question": "How many layers does deep learning need at least?", "gold_pages": [4], "keys": ["3"]},
+    {"id": "dl02", "lecture_id": "dl_basics", "needs": "text", "answerable": true, "question": "Why is the ReLU activation function favoured over the sigmoid?", "gold_pages": [7], "keys": ["ReLU"]},
+    {"id": "dl03", "lecture_id": "dl_basics", "needs": "none", "answerable": false, "question": "Which GPU was used to train the network in this lecture?", "gold_pages": [], "keys": []}
+  ]
+}
