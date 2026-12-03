@@ -1,9 +1,16 @@
-@'
 .venv/
 venv/
 __pycache__/
 *.pyc
 .env
 .env.*
+!.env.example
 .ipynb_checkpoints/
-'@ | Set-Content .gitignore
+.pytest_cache/
+
+# RAG vector database (rebuilt from the uploaded PDFs)
+chroma_db/
+
+# Figures extracted from lectures + vision description cache (rebuilt from the PDFs)
+lecture_assets/
+

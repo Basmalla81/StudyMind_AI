@@ -8,6 +8,13 @@ from fastapi.responses import HTMLResponse
 from step1_extract import extract_pages
 from step2_clean import build_clean_pages
 from step3_language import add_language, detect_document_language
+from step_chunk import build_chunks
+import step_multimodal
+from step_multimodal import build_extra_chunks, count_by_type, take_pending_figures
+
+# Feature 2 (RAG chatbot): chat + index endpoints and the indexing helper.
+from rag.api import index_chunks, router as rag_router
+from rag import vision_jobs
 
 
 # ============================================================
@@ -21,6 +28,7 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 MAX_SIZE_MB = 50
 
 app = FastAPI(title="StudyMind - PDF upload test")
+app.include_router(rag_router)
 
 
 # ============================================================
@@ -152,6 +160,29 @@ def upload_lecture(file: UploadFile = File(...)):
             detail="No extractable text found. This looks like a scanned PDF.",
         )
 
+    # Index for the chatbot; a failure here does not fail the upload.
+    # Add table and figure chunks next to the text chunks.
+    try:
+        chunks = build_chunks(pages, lecture_id=lecture_id)
+        settings = step_multimodal.current_settings()
+        extra_chunks, multimodal = build_extra_chunks(
+            str(saved_path), lecture_id, defer_vision=step_multimodal.vision_deferred(settings))
+        chunks += extra_chunks
+        pending = take_pending_figures(multimodal)
+        rag_index = {
+            "indexed": True,
+            "chunks": index_chunks(chunks, lecture_title=(file.filename or "")[:200]),
+            "content_types": count_by_type(chunks),
+            "multimodal": multimodal,
+        }
+        # Uncached figures are described in the background.
+        if pending:
+            multimodal["images"]["vision"]["job"] = vision_jobs.schedule(
+                lecture_id, pending, settings=settings)
+    except Exception as error:
+        print(f"RAG indexing failed: {error!r}")  # details stay in the terminal
+        rag_index = {"indexed": False, "error": "The lecture could not be indexed for the chatbot."}
+
     return {
         "lecture_id": lecture_id,
         "filename": file.filename,
@@ -167,4 +198,5 @@ def upload_lecture(file: UploadFile = File(...)):
             }
             for p in pages
         ],
+        "rag_index": rag_index,
     }

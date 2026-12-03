@@ -1,0 +1,33 @@
+﻿id,question,answerable,reference_answer,answer,insufficient_context,cited_pages,gold_pages_chunks,faithfulness_0_2,correctness_0_2,citation_ok_0_1,clarity_0_2
+en01,Which automaton uses a stack as its temporary memory?,True,"The Pushdown Automaton; its temporary memory is a stack (push, pop).",Pushdown Automaton,False,"[12, 19]","['demo_0011', 'demo_0018']",,,,
+en02,Can Turing machines solve every computational problem?,True,"No. The Turing Machine is the most powerful known model, but there are unsolvable problems.","No, Turing machines cannot solve every computational problem; there are unsolvable problems.",False,[22],['demo_0021'],,,,
+en03,What distinguishes the different kinds of automata from each other?,True,"Their temporary memory: finite automata have none, pushdown automata have a stack, Turing machines have random access memory.","The different kinds of automata are distinguished by the type of temporary memory they use:
+• Finite Automata – no temporary memory.
+• Pushdown Automata – a stack as temporary memory.
+• Turing Machines – random‑access memory as temporary memory.
+
+Explanation based on the lecture: This memory hierarchy is the key factor that separates the automaton classes and determines their computational capabilities.",False,[12],['demo_0011'],,,,
+en04,Describe the states of the elevator automaton for a 4-floor building.,True,"State 1 (start) = on the first floor, state 2 = second floor, state 3 = third floor, state 4 = the goal, on the fourth floor.","The elevator automaton for a four‑floor building has four distinct states:
+- State 1: the elevator is on the first floor.
+- State 2: the elevator is on the second floor.
+- State 3: the elevator is on the third floor.
+- State 4: the goal state – the elevator is on the fourth floor.",False,[15],['demo_0014'],,,,
+en05,"In the rule-based elevator system, which rule fires in scenario 1 and why?",True,"Rule 3, because fact 1 (on the first floor) and fact 2 (button pressed on third floor) match its antecedents; its conclusion 'go to third floor' is added to the facts.","Rule 3 fires in scenario 1. The system finds that Fact 1 (on the first floor) and Fact 2 (button is pressed on third floor) satisfy the antecedents of Rule 3 (“If on first floor AND button is pressed on third floor”), so the rule is triggered and its conclusion “Go to third floor” is added to the facts database.",False,[16],['demo_0015'],,,,
+en06,Give an example application of pushdown automata.,True,Parsers for programming languages (medium computing power).,"An example application of a pushdown automaton is as a parser for programming languages, where the stack is used to handle nested syntactic structures.",False,[19],['demo_0018'],,,,
+en07,What is the difference between P and NP-complete problems?,True,P problems are solved in polynomial time; NP-complete problems are believed to take exponential time.,"P problems are those that can be solved in polynomial time, i.e., they have algorithms whose running time grows as a polynomial function of the input size. NP‑complete problems belong to the class of non‑deterministic polynomial‑time (NP) problems and are believed to require exponential time to be solved; they are the hardest problems in NP, for which no polynomial‑time algorithm is known. Explanation based on the lecture: The lecture notes state that P problems are “solved in polynomial time” while NP‑complete problems are “believed to take exponential time to be solved” and are classified as “Non‑deterministic Polynomial time problems.”",False,[23],['demo_0022'],,,,
+en08,What does CPU plus program memory correspond to in an automaton?,True,States and transitions (CPU + Program Memory = States + Transitions).,CPU plus program memory corresponds to the states and transitions of an automaton.,False,[11],['demo_0010'],,,,
+en09,Order the automata from least to most powerful.,True,"Finite Automata (simple problems), Pushdown Automata (more complex), Turing Machine (hardest problems).",Finite Automata → Pushdown Automata → Turing Machine,False,"[21, 2]",['demo_0020'],,,,
+ar01,ما الفرق بين finite automata و pushdown automata من حيث الذاكرة؟,True,الـ finite automata ليس لها ذاكرة مؤقتة، أما الـ pushdown automata فذاكرتها المؤقتة stack.,"الـ finite automata لا تمتلك أي ذاكرة مؤقتة، بينما الـ pushdown automata تمتلك ذاكرة مؤقتة على شكل stack. 
+شرح مبني على المحاضرة: الفرق الأساسي يكمن في وجود الstack كوسيلة تخزين مؤقتة في الـ pushdown automata، وهو ما يميزها عن الـ finite automata التي تعمل بدون أي ذاكرة إضافية.",False,"[12, 19]","['demo_0011', 'demo_0013', 'demo_0018']",,,,
+ar02,ماذا يحدث للمعالج بعد مرور وحدة زمن من المعالجة؟,True,ينتقل المعالج إلى configuration جديد (حالة جديدة).,بعد مرور وحدة زمن من المعالجة ينتقل المعالج إلى تكوين جديد، أي ينتقل من الحالة الابتدائية إلى حالة جديدة.\nشرح مبني على المحاضرة: هذا الانتقال يمثل خطوة في نموذج المعالج كرسمة موجهة (directed graph) حيث كل وحدة زمنية تقود إلى حالة (state) جديدة.,False,[10],['demo_0009'],,,,
+ar03,ما هو أقوى نموذج حسابي معروف؟,True,آلة تورنج (Turing Machine).,أقوى نموذج حسابي معروف هو آلة تورينغ.,False,[22],"['demo_0021', 'demo_0019']",,,,
+ar04,اذكر أمثلة على تطبيقات الـ finite automaton,True,المصاعد، ماكينات البيع، والمحللات المعجمية (Lexical Analyzers).,"أمثلة على تطبيقات الـ finite automaton:
+- المصاعد (Elevators)
+- آلات البيع (Vending Machines)
+- محللات لغوية (Lexical Analyzers) في تحليل البرامج
+- مفتاح تشغيل/إيقاف (switch on/off)",False,"[14, 18, 17]",['demo_0013'],,,,
+na01,What is gradient descent?,False,Not in the lecture.,The lecture does not contain enough information to answer this question.,True,[],[],,,,
+na02,Who invented the Turing machine and in which year?,False,Not in the lecture (the lecture never names the inventor or a year).,The lecture does not contain enough information to answer this question.,True,[],[],,,,
+na03,Explain the pumping lemma for regular languages.,False,Not in the lecture.,The lecture does not contain enough information to answer this question.,True,[],[],,,,
+na04,ما هي عاصمة مصر؟,False,Not in the lecture.,لا تحتوي المحاضرة على معلومات كافية للإجابة عن هذا السؤال.,True,[],[],,,,
+na05,What will the weather be like tomorrow?,False,Not in the lecture.,The lecture does not contain enough information to answer this question.,True,[],[],,,,
