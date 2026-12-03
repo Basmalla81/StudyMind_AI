@@ -159,7 +159,7 @@ def build_chunks(
             if words < min_words:
                 continue
 
-            chunk = {
+            chunks.append({
                 # lecture_id inside the id keeps it unique across lectures.
                 "chunk_id": f"{lecture_id}_{len(chunks) + 1:04d}",
                 "lecture_id": lecture_id,
@@ -167,12 +167,7 @@ def build_chunks(
                 "language": page.get("language", "Unknown"),
                 "text": text,
                 "word_count": words,
-            }
-            # Pages read by OCR (step_ocr.py) are marked; normal chunks are unchanged.
-            if page.get("extraction_method") == "ocr":
-                chunk["content_type"] = "ocr"
-                chunk["extraction_method"] = "ocr"
-            chunks.append(chunk)
+            })
 
     return chunks
 

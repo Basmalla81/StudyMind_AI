@@ -1,4 +1,4 @@
-"""Tables, figures (vision) and OCR fallback."""
+"""Tables and figures (vision)."""
 
 import dataclasses
 from pathlib import Path
@@ -10,7 +10,6 @@ from fastapi.testclient import TestClient
 
 import rag.api as rag_api
 import step_multimodal
-import step_ocr
 import upload_server
 from processing import process_lecture
 from rag.config import Settings
@@ -33,7 +32,6 @@ LECTURE = "fx"
 CHART_TEXT = ("Bar chart of average waiting time in ms: FCFS 10.4, SJF 5.2, Round Robin 7.8. "
               "SJF has the lowest bar.")
 DIAGRAM_TEXT = "State diagram: Waiting -> Ready (I/O or event completion); Running -> Waiting (I/O or event wait)."
-OCR_TEXT = "Starvation and Aging\nThe solution is aging: the system gradually increases the priority of waiting processes."
 
 
 @pytest.fixture(scope="session")
@@ -66,17 +64,8 @@ class FakeVision:
                 "description": CHART_TEXT if is_chart else DIAGRAM_TEXT, "visible_text": ""}
 
 
-def fake_ocr(pdf_path, page_numbers, languages, dpi, tessdata):
-    fake_ocr.calls.append((tuple(page_numbers), languages))
-    return {n: OCR_TEXT for n in page_numbers}
-
-
-fake_ocr.calls = []
-
-
 def settings_for(tmp_path, **changes):
     return dataclasses.replace(Settings(assets_dir=str(tmp_path / "assets")), **changes)
-
 
 
 def test_text_chunks_keep_the_old_format(fixture_pdf):
@@ -94,7 +83,6 @@ def test_process_lecture_text_part_is_identical_with_and_without_extras(fixture_
     assert text_only == plain["chunks"]
     assert full["pages"] == plain["pages"]                 # summaries / quizzes see the same pages
     assert {c["content_type"] for c in full["chunks"] if "content_type" in c} == {"table"}  # vision off
-
 
 
 def test_table_headers_cells_and_page(fixture_pdf):
@@ -118,7 +106,7 @@ def test_small_table_is_one_markdown_chunk(fixture_pdf):
 
 def test_large_table_is_split_by_rows_with_repeated_header(fixture_pdf):
     big = extract_tables(fixture_pdf)[1]
-    assert big["page_number"] == 8 and len(big["rows"]) == 30
+    assert big["page_number"] == 7 and len(big["rows"]) == 30
     assert big["header"] == ["Time slot (ms)", "Running process", "Queue position"]   # not the title line
     parts = table_to_chunks(big, LECTURE, max_words=120)
     assert len(parts) >= 2
@@ -145,14 +133,12 @@ def test_one_column_layouts_are_not_tables():
     assert tables_on_page(page, 1) == []
 
 
-
 def test_figures_are_extracted_with_page_ids_and_assets(fixture_pdf, tmp_path):
     figures, report = extract_images(fixture_pdf, LECTURE, str(tmp_path))
     by_page = {f["page_number"]: f for f in figures}
     assert set(by_page) == {4, 5}
     assert by_page[4]["source"] == "embedded" and by_page[5]["source"] == "vector"
     assert report["skipped_repeated"] == 3          # the logo on pages 1, 2 and 6
-    assert report["skipped_full_page"] == 1         # the scanned page 7 (OCR's job)
     for f in figures:
         assert f["image_id"].startswith("img_") and Path(f["asset_path"]).is_file()
         assert Path(f["asset_path"]).parent == tmp_path / LECTURE
@@ -175,7 +161,6 @@ def test_figure_limits_and_safe_paths(fixture_pdf, tmp_path):
     assert all(f["source"] == "vector" for f in figures) and report["skipped_small"] >= 1
     with pytest.raises(ValueError):
         extract_images(fixture_pdf, "../evil", str(tmp_path))
-
 
 
 def test_described_figures_become_chunks_on_their_page(fixture_pdf, tmp_path):
@@ -258,78 +243,9 @@ def test_vision_needs_its_own_key():
         _parse('{"kind": "chart", "description": ""}')     # empty description is rejected
 
 
-
-def test_only_image_pages_without_text_need_ocr(fixture_pdf):
-    pages = build_clean_pages(extract_pages(fixture_pdf))
-    assert step_ocr.pages_needing_ocr(fixture_pdf, pages, 30) == [7]
-
-
-def test_ocr_fills_the_scanned_page_and_marks_it(fixture_pdf, tmp_path):
-    fake_ocr.calls.clear()
-    pages = build_clean_pages(extract_pages(fixture_pdf))
-    report = step_multimodal.apply_ocr_fallback(
-        fixture_pdf, pages, settings_for(tmp_path, ocr_enabled=True, ocr_languages="ara+eng"), ocr_func=fake_ocr)
-    assert report["status"] == "done" and report["pages"] == [7]
-    assert fake_ocr.calls == [((7,), "ara+eng")]
-    chunks = build_chunks(add_language(pages), LECTURE)
-    ocr_chunks = [c for c in chunks if c.get("content_type") == "ocr"]
-    assert ocr_chunks and {c["page_number"] for c in ocr_chunks} == {7}
-    assert "aging" in ocr_chunks[0]["text"]
-    assert all("content_type" not in c for c in chunks if c["page_number"] != 7)
-
-
-def test_ocr_is_off_by_default_and_failures_change_nothing(fixture_pdf, tmp_path):
-    pages = build_clean_pages(extract_pages(fixture_pdf))
-    before = [p["cleaned_text"] for p in pages]
-    assert step_multimodal.apply_ocr_fallback(fixture_pdf, pages, settings_for(tmp_path)) == {"status": "disabled"}
-
-    def broken(*args):
-        raise RuntimeError("tesseract crashed")
-
-    report = step_multimodal.apply_ocr_fallback(fixture_pdf, pages, settings_for(tmp_path, ocr_enabled=True),
-                                                ocr_func=broken)
-    assert report["status"] == "failed" and [p["cleaned_text"] for p in pages] == before
-
-
-def test_missing_tesseract_or_language_pack_is_reported(fixture_pdf, tmp_path):
-    pages = build_clean_pages(extract_pages(fixture_pdf))
-    report = step_ocr.apply_ocr(fixture_pdf, pages, tessdata_dir=str(tmp_path / "nope"))
-    assert report["status"] == "unavailable"
-    (tmp_path / "tess").mkdir()
-    (tmp_path / "tess" / "eng.traineddata").write_bytes(b"")
-    assert step_ocr.available_languages("ara+eng", str(tmp_path / "tess")) == ["eng"]
-    report = step_ocr.apply_ocr(fixture_pdf, pages, languages="ara", tessdata_dir=str(tmp_path / "tess"))
-    assert report["status"] == "unavailable" and "ara" in report["reason"]
-
-
-def test_fully_scanned_pdf_is_accepted_when_ocr_works(tmp_path, monkeypatch):
-    pdf = tmp_path / "scan.pdf"
-    doc = pymupdf.open()
-    src = pymupdf.open()
-    src.new_page().insert_text((72, 72), "scanned text")
-    png = src[0].get_pixmap(dpi=72).tobytes("png")
-    page = doc.new_page()
-    page.insert_image(page.rect, stream=png)
-    doc.save(pdf)
-
-    (tmp_path / "tess").mkdir()
-    for lang in ("ara", "eng"):
-        (tmp_path / "tess" / f"{lang}.traineddata").write_bytes(b"")
-    monkeypatch.setattr(step_multimodal, "get_settings",
-                        lambda: settings_for(tmp_path, ocr_enabled=True, ocr_engine="pymupdf",
-                                             tessdata_dir=str(tmp_path / "tess")))
-    monkeypatch.setattr(step_ocr, "tesseract_ocr", fake_ocr)
-    result = process_lecture(str(pdf), "scan")
-    assert result["empty_pages"] == [] and result["multimodal"]["ocr"]["pages"] == [1]
-    assert result["chunks"][0]["content_type"] == "ocr" and result["chunks"][0]["page_number"] == 1
-
-
-
 @pytest.fixture
 def full_chunks(fixture_pdf, tmp_path):
     pages = build_clean_pages(extract_pages(fixture_pdf))
-    step_multimodal.apply_ocr_fallback(fixture_pdf, pages, settings_for(tmp_path, ocr_enabled=True),
-                                       ocr_func=fake_ocr)
     chunks = build_chunks(add_language(pages), LECTURE)
     extra, _ = step_multimodal.build_extra_chunks(fixture_pdf, LECTURE, settings_for(tmp_path),
                                                   vision=FakeVision(), cache=DescriptionCache(str(tmp_path / "c")))
@@ -340,7 +256,6 @@ def full_chunks(fixture_pdf, tmp_path):
     ("Burst Time of process P3 Arrival Time Priority", 3, "table"),
     ("bar chart average waiting time SJF lowest bar", 4, "image_description"),
     ("diagram Waiting -> Ready I/O or event completion", 5, "image_description"),
-    ("starvation aging increases the priority of waiting processes", 7, "ocr"),
 ])
 def test_each_content_type_is_retrieved_with_its_original_page(store, embedder, full_chunks, question, page, kind):
     store.index_lecture(full_chunks)
@@ -406,13 +321,11 @@ def test_upload_and_delete_through_the_api(fixture_pdf, store, embedder, tmp_pat
     rag_index = body["rag_index"]
     assert rag_index["indexed"] and rag_index["content_types"]["table"] == 3
     assert rag_index["multimodal"]["images"]["saved"] == 2      # kept, but not described (vision off)
-    assert 7 in body["empty_pages"]                               # OCR off: scanned page stays empty
     assets = tmp_path / "assets" / body["lecture_id"]
     assert len(list(assets.glob("*.png"))) == 2
 
     assert client.delete(f"/api/lectures/{body['lecture_id']}/index").status_code == 200
     assert not assets.exists() and store.count(body["lecture_id"]) == 0
-
 
 
 def _borderless_page():
@@ -441,7 +354,7 @@ def test_borderless_table_is_found_by_the_auto_fallback():
 
 def test_auto_prefers_ruled_tables(fixture_pdf):
     tables = extract_tables(fixture_pdf, "auto")
-    assert [(t["page_number"], t["strategy"]) for t in tables] == [(3, "lines"), (8, "lines")]
+    assert [(t["page_number"], t["strategy"]) for t in tables] == [(3, "lines"), (7, "lines")]
 
 
 def test_bullet_lists_and_prose_are_not_borderless_tables():
@@ -456,42 +369,6 @@ def test_bullet_lists_and_prose_are_not_borderless_tables():
                                      [["", "", ""], ["", "Unsupervised", ""], ["Supervised", "", ""]])
     # Sparse table WITH a full header (weights filled in step by step) is kept.
     assert plausible_ruled_table(["W0", "W1", "W2"], [["0.5", "0.5", "0.5"], ["", "", ""], ["", "", ""]])
-
-
-def test_ocr_noise_is_not_used_as_page_text(fixture_pdf, tmp_path):
-    pages = build_clean_pages(extract_pages(fixture_pdf))
-    noise = lambda *args: {7: "e e -1 ij : 1 ; ® 0 ©"}
-    report = step_multimodal.apply_ocr_fallback(fixture_pdf, pages, settings_for(tmp_path, ocr_enabled=True),
-                                                ocr_func=noise)
-    assert report["status"] == "no_text_found" and report["failed_pages"] == [7]
-    assert "extraction_method" not in pages[6]
-
-
-def test_tesseract_cli_tsv_keeps_confident_words(fixture_pdf, monkeypatch):
-    tsv = ("level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
-           "5\t1\t1\t1\t1\t1\t0\t0\t1\t1\t95\tتعتبر\n"
-           "5\t1\t1\t1\t1\t2\t0\t0\t1\t1\t91\tهذه\n"
-           "5\t1\t1\t1\t1\t3\t0\t0\t1\t1\t12\t©ee\n"
-           "5\t1\t1\t1\t2\t1\t0\t0\t1\t1\t88\t\u200fNeural\n")
-
-    class Done:
-        returncode, stdout, stderr = 0, tsv.encode("utf-8"), b""
-
-    calls = []
-    monkeypatch.setattr(step_ocr.subprocess, "run", lambda args, **kw: calls.append(args) or Done())
-    text = step_ocr.tesseract_cli_ocr(fixture_pdf, [7], "ara+eng", 72, "tess", cmd="tesseract.exe")
-    assert text == {7: "تعتبر هذه\nNeural"}                 # low-confidence and bidi marks dropped
-    assert calls[0][calls[0].index("-l") + 1] == "ara+eng" and "--tessdata-dir" in calls[0]
-
-
-def test_cli_engine_required_but_missing_is_reported(fixture_pdf, tmp_path):
-    (tmp_path / "tess").mkdir()
-    (tmp_path / "tess" / "eng.traineddata").write_bytes(b"")
-    pages = build_clean_pages(extract_pages(fixture_pdf))
-    report = step_ocr.apply_ocr(fixture_pdf, pages, languages="eng", tessdata_dir=str(tmp_path / "tess"),
-                                engine="cli", tesseract_cmd=str(tmp_path / "missing.exe"))
-    assert report["status"] == "unavailable" and "tesseract.exe" in report["reason"]
-
 
 
 from rag import vision_jobs  # noqa: E402

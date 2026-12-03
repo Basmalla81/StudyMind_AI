@@ -13,7 +13,7 @@ from step_tables import lines_in_band
 logger = logging.getLogger(__name__)
 
 SAFE_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
-FULL_PAGE = 0.8          # an image covering more than this share of the page is a scan (OCR's job)
+FULL_PAGE = 0.8          # an image covering more than this share of the page is a scanned page (skipped)
 MIN_VECTOR_SIDE = 72     # points (1 inch); smaller drawing clusters are underlines / icons
 MIN_VECTOR_PATHS = 4     # a diagram has several shapes; a frame or a single line does not count
 VECTOR_DPI = 150
@@ -86,7 +86,7 @@ def _embedded_figures(document, page, page_number, min_side, report) -> list[dic
             continue                                   # in the PDF but not shown on this page
         rect = rects[0]
         if rect.get_area() / page_area > FULL_PAGE:
-            report["skipped_full_page"] += 1           # a scanned page: handled by OCR
+            report["skipped_full_page"] += 1           # a scanned page: not supported
             continue
         try:
             pix = pymupdf.Pixmap(document, xref)

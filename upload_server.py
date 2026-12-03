@@ -10,7 +10,7 @@ from step2_clean import build_clean_pages
 from step3_language import add_language, detect_document_language
 from step_chunk import build_chunks
 import step_multimodal
-from step_multimodal import apply_ocr_fallback, build_extra_chunks, count_by_type, take_pending_figures
+from step_multimodal import build_extra_chunks, count_by_type, take_pending_figures
 
 # Feature 2 (RAG chatbot): chat + index endpoints and the indexing helper.
 from rag.api import index_chunks, router as rag_router
@@ -147,14 +147,12 @@ def upload_lecture(file: UploadFile = File(...)):
             detail="Could not read the PDF. It may be corrupted or password-protected.",
         )
 
-    # Optional OCR for scanned pages (OCR_ENABLED; never raises).
-    ocr_report = apply_ocr_fallback(str(saved_path), pages)
     pages = add_language(pages)
 
     # Pages with no text (images / scanned pages).
     empty_pages = [p["page_number"] for p in pages if not p["cleaned_text"].strip()]
 
-    # Without OCR (or if OCR found nothing) a fully scanned PDF is rejected.
+    # Version 1 does not support OCR, so a fully scanned PDF is rejected.
     if len(empty_pages) == len(pages):
         saved_path.unlink()
         raise HTTPException(
@@ -170,7 +168,6 @@ def upload_lecture(file: UploadFile = File(...)):
         extra_chunks, multimodal = build_extra_chunks(
             str(saved_path), lecture_id, defer_vision=step_multimodal.vision_deferred(settings))
         chunks += extra_chunks
-        multimodal["ocr"] = ocr_report
         pending = take_pending_figures(multimodal)
         rag_index = {
             "indexed": True,

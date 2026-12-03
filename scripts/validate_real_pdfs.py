@@ -105,8 +105,7 @@ def main():
     summary = {"date": date.today().isoformat(), "settings": {
         "embedding_model": settings.embedding_model, "llm_model": settings.llm_model,
         "vision_model": settings.vision_model, "vision_mode": settings.vision_mode,
-        "ocr_enabled": settings.ocr_enabled, "ocr_engine": settings.ocr_engine,
-        "ocr_languages": settings.ocr_languages, "table_strategy": settings.table_strategy,
+        "table_strategy": settings.table_strategy,
         "image_max_per_lecture": settings.image_max_per_lecture}, "lectures": {}}
     today = date.today().isoformat()
     json_path = ROOT / "eval" / f"real_world_validation_{today}.json"
@@ -140,15 +139,13 @@ def main():
             count = store.index_lecture(result["chunks"])
             info["chat_ready_seconds"] = round(time.time() - t0, 1)
             info["chunks_at_upload"] = count_by_type(result["chunks"])
-            info["empty_pages_after_ocr"] = result["empty_pages"]
+            info["empty_pages"] = result["empty_pages"]
             mm = result["multimodal"]
-            info["ocr"] = mm.get("ocr")
             images = dict(mm.get("images", {}))
             images.pop("figures", None)
             info["images"] = images
             print(f"processing {info['processing_seconds']} s, chat-ready {info['chat_ready_seconds']} s,"
-                  f" chunks {info['chunks_at_upload']}, OCR {info['ocr'].get('status')} pages {info['ocr'].get('pages')}"
-                  f" rejected {info['ocr'].get('failed_pages')}, figures pending {len(pending)}")
+                  f" chunks {info['chunks_at_upload']}, figures pending {len(pending)}")
 
             # ---- background vision job + a question while it runs ----
             t1 = time.time()

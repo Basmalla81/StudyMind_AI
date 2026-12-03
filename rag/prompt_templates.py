@@ -37,7 +37,6 @@ RULES
    - "figure description": text written by a vision model that looked at a
      lecture image. Treat only what it states as visible in the figure, and
      do not add labels, values or arrows it does not mention.
-   - "OCR text": text read from a scanned page; it may contain reading errors.
 
 Reply with a single JSON object and nothing else:
 {{"answer": "<text>", "cited_sources": [<numbers>], "insufficient_context": <true|false>}}"""
@@ -51,7 +50,6 @@ SOURCE_KIND_LABELS = {
     "text": "",
     "table": ", table",
     "image_description": ", figure description",
-    "ocr": ", OCR text",
 }
 
 USER_TEMPLATE = """SOURCES

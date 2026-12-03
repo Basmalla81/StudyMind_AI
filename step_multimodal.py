@@ -1,4 +1,4 @@
-"""Tables, figures and OCR on top of the normal text pipeline."""
+"""Tables and figures on top of the normal text pipeline."""
 
 import logging
 
@@ -7,7 +7,6 @@ from rag.vision import DescriptionCache, VisionService, describe_figures
 from step_chunk import chunk_page_text
 from step3_language import detect_language
 from step_images import extract_images
-from step_ocr import apply_ocr
 from step_tables import extract_tables, table_to_chunks
 
 logger = logging.getLogger(__name__)
@@ -30,18 +29,6 @@ def take_pending_figures(report: dict) -> list[dict]:
     """Remove the figures waiting for the vision model from a build_extra_chunks report."""
     images = report.get("images") or {}
     return images.pop("pending_figures", []) if isinstance(images, dict) else []
-
-
-def apply_ocr_fallback(pdf_path: str, pages: list[dict], settings=None, ocr_func=None) -> dict:
-    """OCR scanned pages in place (if OCR_ENABLED). Call right after build_clean_pages."""
-    settings = settings or get_settings()
-    if not settings.ocr_enabled:
-        return {"status": "disabled"}
-    return apply_ocr(pdf_path, pages, languages=settings.ocr_languages,
-                     min_chars=settings.ocr_min_chars, dpi=settings.ocr_dpi,
-                     tessdata_dir=settings.tessdata_dir, ocr_func=ocr_func,
-                     engine=settings.ocr_engine, tesseract_cmd=settings.tesseract_cmd,
-                     min_conf=settings.ocr_min_conf, min_words=settings.ocr_min_words)
 
 
 def figure_to_chunks(figure: dict, lecture_id: str) -> list[dict]:

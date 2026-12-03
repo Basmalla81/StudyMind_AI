@@ -14,5 +14,3 @@ chroma_db/
 # Figures extracted from lectures + vision description cache (rebuilt from the PDFs)
 lecture_assets/
 
-# OCR language packs (Tesseract trained data, downloaded locally)
-tessdata/

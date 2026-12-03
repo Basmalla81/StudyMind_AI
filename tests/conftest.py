@@ -93,10 +93,10 @@ def make_chunks(lecture_id: str, texts_by_page: dict[int, str]) -> list[dict]:
 
 @pytest.fixture(autouse=True)
 def isolated_multimodal_settings(tmp_path, monkeypatch):
-    """Tests use a temp assets folder and no real vision model or OCR."""
+    """Tests use a temp assets folder and no real vision model."""
     import step_multimodal
     from rag.config import Settings
 
-    settings = Settings(assets_dir=str(tmp_path / "assets"), vision_enabled=False, ocr_enabled=False)
+    settings = Settings(assets_dir=str(tmp_path / "assets"), vision_enabled=False)
     monkeypatch.setattr(step_multimodal, "get_settings", lambda: settings)
     return settings

@@ -10,7 +10,7 @@ def _is_arabic(text: str) -> bool:
     return bool(ARABIC.search(text))
 
 
-def _page_text_by_rows(page, textpage=None) -> str:
+def _page_text_by_rows(page) -> str:
     """
     Rebuild the text of a page that contains Arabic.
 
@@ -21,8 +21,7 @@ def _page_text_by_rows(page, textpage=None) -> str:
     """
 
     lines = []
-    # textpage: an OCR text layer (step_ocr.py); None = the PDF's own text.
-    for block in page.get_text("dict", textpage=textpage)["blocks"]:
+    for block in page.get_text("dict")["blocks"]:
         for line in block.get("lines", []):
             spans = [s for s in line["spans"] if s["text"].strip()]
             for s in spans:

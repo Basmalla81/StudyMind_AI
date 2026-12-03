@@ -76,15 +76,6 @@ def _chart_png() -> bytes:
     return png
 
 
-def _scanned_png(text: str) -> bytes:
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_textbox(pymupdf.Rect(72, 72, 540, 760), text, fontsize=13, fontname="helv")
-    png = page.get_pixmap(dpi=150).tobytes("png")
-    doc.close()
-    return png
-
-
 def _state_diagram(page):
     boxes = {
         "New": pymupdf.Rect(72, 150, 162, 185),
@@ -164,13 +155,7 @@ def build_fixture(path: Path = DEFAULT_PATH) -> Path:
                "ready queue. A very large quantum makes Round Robin behave like FCFS.")
     page.insert_image(pymupdf.Rect(500, 30, 550, 80), stream=logo)
 
-    page = doc.new_page()                                                   # 7 (scanned)
-    page.insert_image(page.rect, stream=_scanned_png(
-        "Starvation and Aging\n\nIn priority scheduling a low priority process may wait forever. "
-        "This problem is called starvation. The solution is aging: the system gradually increases "
-        "the priority of processes that have been waiting in the ready queue for a long time."))
-
-    page = doc.new_page()                                                   # 8
+    page = doc.new_page()                                                   # 7
     page.insert_text((72, 60), "Table 2: Round Robin time slots (quantum = 4 ms)", fontsize=10)
     slots = [["Time slot (ms)", "Running process", "Queue position"]]
     for k in range(30):

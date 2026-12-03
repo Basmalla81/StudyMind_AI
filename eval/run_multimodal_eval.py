@@ -19,7 +19,7 @@ from step1_extract import extract_pages  # noqa: E402
 from step2_clean import build_clean_pages  # noqa: E402
 from step3_language import add_language  # noqa: E402
 from step_chunk import build_chunks  # noqa: E402
-from step_multimodal import apply_ocr_fallback, build_extra_chunks, count_by_type  # noqa: E402
+from step_multimodal import build_extra_chunks, count_by_type  # noqa: E402
 
 K = 5
 LLM_PAUSE = 6.0      # seconds between LLM calls (Groq free tier: 8000 tokens / minute)
@@ -31,16 +31,13 @@ def has_keys(text: str, keys: list[str]) -> bool:
 
 
 def build_pipelines(pdf: str, lecture_id: str, settings) -> dict[str, list[dict]]:
-    text_pages = add_language(build_clean_pages(extract_pages(pdf)))
-    text_only = build_chunks(text_pages, lecture_id)
+    pages = add_language(build_clean_pages(extract_pages(pdf)))
+    text_only = build_chunks(pages, lecture_id)
 
-    pages = build_clean_pages(extract_pages(pdf))
-    ocr = apply_ocr_fallback(pdf, pages, settings)
-    enhanced = build_chunks(add_language(pages), lecture_id)
+    enhanced = list(text_only)
     extra, report = build_extra_chunks(pdf, lecture_id, settings)
     enhanced += extra
 
-    print(f"OCR: {ocr.get('status')} {ocr.get('reason', '')}")
     print(f"Tables: {report['tables']}")
     images = report["images"]
     print(f"Figures saved: {images.get('saved')} | vision: {images.get('vision')}")

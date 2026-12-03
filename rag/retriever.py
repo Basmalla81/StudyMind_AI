@@ -11,7 +11,7 @@ class RetrievedChunk:
     page_number: int
     text: str
     distance: float
-    content_type: str = "text"          # text | table | image_description | ocr
+    content_type: str = "text"          # text | table | image_description
     metadata: dict = field(default_factory=dict)
 
     @property

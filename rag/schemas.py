@@ -32,8 +32,8 @@ class Source(BaseModel):
     chunk_id: str
     content: str                # supporting passage (shortened)
     score: float                # cosine similarity, 0..1
-    # Added for tables / figures / OCR; old clients can ignore them.
-    content_type: str = "text"   # text | table | image_description | ocr
+    # Added for tables / figures; old clients can ignore them.
+    content_type: str = "text"   # text | table | image_description
     table_id: str | None = None
     image_id: str | None = None
 

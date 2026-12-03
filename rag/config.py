@@ -55,7 +55,7 @@ class Settings:
     # ---------- Files ----------
     upload_dir: str = str(PROJECT_ROOT / "uploads")
 
-    # ---------- PDF tables / images / OCR (see PDF_MULTIMODAL_IMPLEMENTATION.md) ----------
+    # ---------- PDF tables / images (see PDF_MULTIMODAL_IMPLEMENTATION.md) ----------
     tables_enabled: bool = True
     # "auto" = ruled tables, plus a filtered borderless fallback on pages without one
     # (step_tables.tables_on_page); "lines" = ruled only; "text" = filtered borderless only.
@@ -80,16 +80,6 @@ class Settings:
     vision_max_retries: int = 4         # 429 / 5xx retries, waiting Retry-After (max 30 s each)
     vision_mode: str = "background"
 
-    # OCR (Tesseract through PyMuPDF), only for pages without enough native text.
-    ocr_enabled: bool = False
-    ocr_languages: str = "ara+eng"
-    ocr_min_chars: int = 30
-    ocr_dpi: int = 300
-    tessdata_dir: str = ""
-    ocr_engine: str = "auto"            # auto | cli (tesseract.exe) | pymupdf (see step_ocr.py)
-    tesseract_cmd: str = ""             # empty = PATH or C:\Program Files\Tesseract-OCR
-    ocr_min_conf: float = 60.0          # cli engine: words below this confidence are dropped
-    ocr_min_words: int = 5              # OCR text with fewer real words is treated as noise
 
 
 def _bool(name: str, default: bool) -> bool:
@@ -137,13 +127,4 @@ def get_settings() -> Settings:
         vision_max_tokens=_int("VISION_MAX_TOKENS", defaults.vision_max_tokens),
         vision_max_retries=_int("VISION_MAX_RETRIES", defaults.vision_max_retries),
         vision_mode=os.getenv("VISION_MODE", defaults.vision_mode),
-        ocr_enabled=_bool("OCR_ENABLED", defaults.ocr_enabled),
-        ocr_languages=os.getenv("OCR_LANGUAGES", defaults.ocr_languages),
-        ocr_min_chars=_int("OCR_MIN_CHARS", defaults.ocr_min_chars),
-        ocr_dpi=_int("OCR_DPI", defaults.ocr_dpi),
-        tessdata_dir=_path("TESSDATA_DIR", "") if os.getenv("TESSDATA_DIR") else "",
-        ocr_engine=os.getenv("OCR_ENGINE", defaults.ocr_engine),
-        tesseract_cmd=os.getenv("TESSERACT_CMD", ""),
-        ocr_min_conf=_float("OCR_MIN_CONF", defaults.ocr_min_conf),
-        ocr_min_words=_int("OCR_MIN_WORDS", defaults.ocr_min_words),
     )
