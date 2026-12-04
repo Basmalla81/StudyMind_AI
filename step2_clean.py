@@ -12,6 +12,10 @@ TATWEEL = "\u0640"
 
 PRESENTATION_FORMS = re.compile(r"[\uFB00-\uFB06\uFB50-\uFDFF\uFE70-\uFEFF]+")
 ARABIC_DIACRITICS = re.compile(r"[\u064B-\u0652\u0670]")
+# Some Arabic PDFs stretch a word with a kashida, and the extractor returns the
+# stretch as a long run of "ر" inside the word (المشرررررراركة instead of المشاركة).
+# Arabic spelling never has the same letter 3 times in a row, so such a run is noise.
+KASHIDA_RUN = re.compile(r"ر{3,}")
 
 def normalize_presentation_forms(text: str) -> str:
     """NFKC على أشكال الحروف بس، وباقي الرموز (², ½, µ) متتغيرش."""
@@ -35,6 +39,7 @@ def fix_private_use(text: str) -> str:
 
 def clean_text(text: str) -> str:
     """Clean extracted text without changing its meaning."""
+    
 
 
     text = normalize_presentation_forms(text)
@@ -45,6 +50,7 @@ def clean_text(text: str) -> str:
     text = INVISIBLE_CHARS.sub("", text)
     text = text.replace(TATWEEL, "")
     text = ARABIC_DIACRITICS.sub("", text)
+    text = KASHIDA_RUN.sub("", text)
 
     cleaned_lines = []
 
