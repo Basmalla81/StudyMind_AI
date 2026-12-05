@@ -1,4 +1,4 @@
--- StudyMind AI - PostgreSQL schema (Member 6: Database)
+-- StudyMind AI - PostgreSQL schema 
 -- Embeddings live in ChromaDB, linked to lectures by lecture_id.
 
 CREATE TABLE users (

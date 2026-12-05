@@ -1,5 +1,18 @@
+.venv/
+venv/
 __pycache__/
 *.pyc
-.pytest_cache/
 .env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.pytest_cache/
+
+# RAG vector database (rebuilt from the uploaded PDFs)
+chroma_db/
+
+# Figures extracted from lectures + vision description cache (rebuilt from the PDFs)
+lecture_assets/
+
+# Evaluation reports (generated)
 evaluation/results/
