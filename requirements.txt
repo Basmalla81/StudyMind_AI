@@ -1,39 +1,6 @@
-# Use Python 3.11 or 3.12: PyTorch and ChromaDB do not ship wheels for newer versions yet.
-#   py -3.11 -m venv .venv
-#   .\.venv\Scripts\Activate.ps1
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu   (optional: small CPU-only build)
-#   pip install -r requirements.txt
-
-# ---------- Backend ----------
-fastapi
-uvicorn[standard]
-python-multipart        # needed by FastAPI for PDF file uploads
-pydantic
-python-dotenv           # load API keys from a .env file
-
-# ---------- PDF processing ----------
-pymupdf>=1.24.10      # find_tables + cluster_drawings (tables, vector diagrams)
-
-# ---------- Embeddings + vector database (RAG) ----------
-sentence-transformers   # installs PyTorch automatically (big download)
-chromadb
-
-# ---------- Database (PostgreSQL) ----------
-sqlalchemy
-psycopg2-binary
-
-# ---------- LLM API (uncomment the one you choose) ----------
-# groq
-# openai
-# anthropic
-
-# ---------- Data + evaluation ----------
-numpy
-pandas
-
-# ---------- Testing ----------
-pytest
-httpx
-
-# ---------- Jupyter (VS Code notebooks) ----------
-ipykernel
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+requests>=2.31
+pymupdf>=1.24        # optional: lets quiz evaluation read lecture page text
+pytest>=8.0
+pypdf>=4.0           # PDF reading for the test-set generator (works on any Python version)

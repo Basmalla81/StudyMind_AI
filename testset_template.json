@@ -1,0 +1,24 @@
+{
+  "_readme": "Copy to testset.json and fill in. Build >= 15 questions per lecture: ~70% answerable (factual, definition, comparison, multi-page) and ~30% NOT in the lecture. Use at least 2 English and 2 Arabic lectures (+1 mixed). relevant_pages = pages where the answer really is (annotate by hand).",
+  "rag": [
+    {"id": "en-ml-01", "lecture_id": 1, "language": "en",
+     "question": "What is the difference between supervised and unsupervised learning?",
+     "gold_answer": "Supervised learning uses labeled data, while unsupervised learning finds patterns in unlabeled data.",
+     "relevant_pages": [4, 5], "answerable": true, "type": "comparison"},
+    {"id": "en-ml-02", "lecture_id": 1, "language": "en",
+     "question": "Who won the 2018 World Cup?", "gold_answer": "", "relevant_pages": [], "answerable": false, "type": "out_of_scope"},
+    {"id": "ar-nn-01", "lecture_id": 2, "language": "ar",
+     "question": "ما هي دالة التنشيط ولماذا نستخدمها؟",
+     "gold_answer": "دالة التنشيط تضيف عدم الخطية إلى الشبكة العصبية.",
+     "relevant_pages": [7], "answerable": true, "type": "definition"}
+  ],
+  "quiz": [
+    {"lecture_id": 1, "language": "en", "pdf": "path/to/ml_lecture.pdf", "num_questions": 10},
+    {"lecture_id": 2, "language": "ar", "pdf": "path/to/nn_lecture_ar.pdf", "num_questions": 10}
+  ],
+  "summary": [
+    {"lecture_id": 1, "language": "en",
+     "key_points": ["supervised learning uses labeled data", "unsupervised learning finds patterns in unlabeled data"]},
+    {"lecture_id": 2, "language": "ar", "key_points": ["دالة التنشيط تضيف عدم الخطية"]}
+  ]
+}
