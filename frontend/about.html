@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - StudyMind AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span>StudyMind AI</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#upload" data-t="navUpload">Upload</a>
+          <a href="index.html#recent" data-t="navLectures">Lectures</a>
+          <a href="index.html#features" data-t="navFeatures">Features</a>
+          <a href="about.html" class="active" data-t="navAbout">About</a>
+        </nav>
+        <select id="lang" class="nav-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+    <script src="js/site.js"></script>
+  </header>
+
+  <main class="wrap">
+    <h1 class="page-title" style="margin-top:28px" data-t="aboutTitle">About StudyMind AI</h1>
+    <div class="card prose">
+      <p data-t="aboutP1">StudyMind AI is a bilingual study assistant built as a graduation project. Upload a lecture PDF and it gives you a structured summary, answers to your questions with page citations, and quizzes with topic-based performance analysis.</p>
+      <p data-t="aboutP2">Every answer, summary point, and quiz question comes strictly from the lecture itself. When the lecture does not contain the answer, StudyMind says so instead of guessing.</p>
+      <h2 data-t="aboutTechTitle">Built with</h2>
+      <p data-t="aboutTechDesc">FastAPI, PyMuPDF, multilingual sentence embeddings, ChromaDB, SQLAlchemy (PostgreSQL / SQLite), and an OpenAI-compatible LLM, with a responsive HTML, CSS, and JavaScript frontend.</p>
+      <p style="margin-top:20px"><a class="btn primary" href="index.html#upload" data-t="heroBtn">Upload a lecture</a></p>
+    </div>
+  </main>
+
+  <footer class="footer" data-t="footer">StudyMind AI &middot; Bilingual Lecture Study Assistant</footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script>applyLang(); langPicker();</script>
+</body>
+</html>

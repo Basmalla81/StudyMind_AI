@@ -1,0 +1,17 @@
+/* Arabic (right-to-left) overrides. Most spacing already uses logical properties. */
+[dir="rtl"] body {
+  line-height: 1.85;
+  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+[dir="rtl"] .msg.user {
+  border-end-end-radius: 14px;
+  border-end-start-radius: 4px;
+}
+[dir="rtl"] .msg.bot {
+  border-end-start-radius: 14px;
+  border-end-end-radius: 4px;
+}
+[dir="rtl"] .hero-full h1,
+[dir="rtl"] .hero-full p {
+  text-align: center;
+}

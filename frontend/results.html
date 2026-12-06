@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results &amp; Analysis - StudyMind AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span>StudyMind AI</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#upload" data-t="navUpload">Upload</a>
+          <a href="index.html#recent" data-t="navLectures">Lectures</a>
+          <a href="index.html#features" data-t="navFeatures">Features</a>
+          <a href="about.html" data-t="navAbout">About</a>
+        </nav>
+        <select id="lang" class="nav-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+    <script src="js/site.js"></script>
+  </header>
+
+  <main class="wrap">
+    <div id="out"><p class="loading" data-t="working">Working…</p></div>
+  </main>
+
+  <footer class="footer" data-t="footer">StudyMind AI &middot; Bilingual Lecture Study Assistant</footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

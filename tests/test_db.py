@@ -62,3 +62,19 @@ def test_summary_cache_is_upserted():
     repo.save_summary(db, lid, "en", {"main_topics": ["y"]})
     assert repo.get_summary(db, lid, "en").content == {"main_topics": ["y"]}
     assert repo.get_summary(db, lid, "ar") is None
+
+
+def test_is_correct_handles_option_text_stored_with_letter_answer():
+    from db.models import Question
+    q = Question(
+        quiz_id=1,
+        position=0,
+        type="MCQ",
+        text="Pick first",
+        options=["Stack", "Queue", "Heap", "Tree"],
+        correct_answer="Stack",
+        topic="DS",
+    )
+    assert repo.is_correct(q, "A")
+    assert repo.is_correct(q, "stack")
+    assert not repo.is_correct(q, "B")

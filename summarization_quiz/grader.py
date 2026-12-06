@@ -21,7 +21,7 @@ Try it without any setup:
 # ============================================================
 
 EXCELLENT_FROM = 0.9    # 90% or more
-GOOD_FROM = 0.6         # 60% or more, otherwise "Needs Revision"
+GOOD_FROM = 0.7         # 70% or more, otherwise "Needs Revision" (matches db/analysis.py)
 
 
 def level_for(ratio: float) -> str:

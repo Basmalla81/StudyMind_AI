@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture - StudyMind AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span>StudyMind AI</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#upload" data-t="navUpload">Upload</a>
+          <a href="index.html#recent" data-t="navLectures">Lectures</a>
+          <a href="index.html#features" data-t="navFeatures">Features</a>
+          <a href="about.html" data-t="navAbout">About</a>
+        </nav>
+        <select id="lang" class="nav-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+    <script src="js/site.js"></script>
+  </header>
+
+  <main class="wrap">
+    <div id="health-banner" class="health-banner" hidden></div>
+
+    <a class="back-link" href="index.html#recent" data-t="allLectures">&larr; All lectures</a>
+
+    <div class="toolbar">
+      <div>
+        <h1 id="ltitle" class="page-title">Loading…</h1>
+        <div class="row" id="lmeta"></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm btn-danger" id="delLectureBtn" type="button" data-t="del">Delete</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" id="tab-summary" aria-selected="true">📝 <span data-t="summary">Summary</span></button>
+      <button role="tab" type="button" id="tab-chat" aria-selected="false">💬 <span data-t="chat">Chat</span></button>
+      <button role="tab" type="button" id="tab-quiz" aria-selected="false">✅ <span data-t="quiz">Quiz</span></button>
+    </div>
+
+    <!-- Summary Tab -->
+    <section class="panel" id="p-summary">
+      <div class="summary-actions">
+        <div class="row">
+          <button class="btn primary" id="sumBtn" type="button" data-t="gen">Generate summary</button>
+          <button class="btn" id="copySumBtn" type="button" hidden data-t="copySum">Copy summary</button>
+        </div>
+        <span id="sumBadge" class="badge" hidden></span>
+      </div>
+      <div id="sumOut" aria-live="polite"></div>
+    </section>
+
+    <!-- Chat Tab -->
+    <section class="panel" id="p-chat" hidden>
+      <div class="chat-shell">
+        <div class="chat-topbar">
+          <span class="meta" data-t="chatHint">Answers are strictly grounded in this lecture with page citations.</span>
+          <button class="btn btn-sm" id="clearChat" type="button" data-t="clearChat">Clear chat</button>
+        </div>
+        <div class="chat" id="chatLog" aria-live="polite"></div>
+        <div class="chatform">
+          <textarea id="q" rows="2" data-tp="ask" placeholder="Ask about this lecture…"></textarea>
+          <button class="btn primary" id="send" type="button" data-t="send">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Tab -->
+    <section class="panel" id="p-quiz" hidden>
+      <div class="card" id="quizSetup">
+        <div class="section-head">
+          <h2 style="margin:0" data-t="quizConfig">Create a practice quiz</h2>
+        </div>
+        <div class="quiz-setup-grid">
+          <div class="field" style="margin:0">
+            <label for="num" data-t="num">Number of questions</label>
+            <input type="number" id="num" min="3" max="20" value="5" style="width:110px">
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-n="5">5</button>
+              <button type="button" class="preset-btn" data-n="10">10</button>
+              <button type="button" class="preset-btn" data-n="15">15</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin:0">
+            <label data-t="types">Question types</label>
+            <div class="row" style="margin-top:4px">
+              <label class="type-check"><input type="checkbox" id="tMCQ" checked> <span data-t="mcq">Multiple choice</span></label>
+              <label class="type-check"><input type="checkbox" id="tTF" checked> <span data-t="tf">True / False</span></label>
+            </div>
+          </div>
+
+          <div class="field" style="margin:0">
+            <label for="qtitle" data-t="quizTitleOpt">Quiz title (optional)</label>
+            <input type="text" id="qtitle" data-tp="quizTitlePh" placeholder="e.g. Midterm practice">
+          </div>
+        </div>
+
+        <button class="btn primary" id="mkQuiz" type="button" data-t="start">Create quiz</button>
+        <div id="pastQuizzes" style="margin-top:24px" hidden></div>
+      </div>
+
+      <div id="quizOut" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer" data-t="footer">StudyMind AI &middot; Bilingual Lecture Study Assistant</footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/summary.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/lecture.js"></script>
+</body>
+</html>

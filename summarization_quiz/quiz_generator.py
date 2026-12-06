@@ -150,8 +150,58 @@ def validate_question(raw, pages: dict[int, str], rng: random.Random):
 # 2. The main function
 # ============================================================
 
+def to_db_questions(questions: list[dict]) -> list[dict]:
+    """Convert generate_quiz() items to db.repository.create_quiz() dicts."""
+    letters = "ABCD"
+    converted = []
+    for q in questions:
+        kind = q["type"]
+        options = q.get("options")
+        correct = str(q["correct_answer"])
+        if kind == "MCQ":
+            opts = list(options or [])
+            try:
+                idx = opts.index(correct)
+            except ValueError:
+                lowered = [o.strip().casefold() for o in opts]
+                c_norm = correct.strip().casefold()
+                idx = lowered.index(c_norm) if c_norm in lowered else -1
+            if 0 <= idx < len(letters):
+                correct = letters[idx]
+            db_options = opts
+        else:
+            db_options = None
+
+        converted.append({
+            "type": kind,
+            "text": q["text"],
+            "options": db_options,
+            "correct_answer": correct,
+            "topic": q.get("topic") or "General",
+            "source_page": q.get("source_page"),
+            "explanation": q.get("explanation") or q.get("evidence"),
+            "validated": bool(q.get("validated", bool(q.get("evidence")))),
+        })
+    return converted
+
+
+def _normalize_types(types: list[str] | None) -> set[str]:
+    if types is None:
+        return {"MCQ", "TF"}
+    allowed = set()
+    for t in types:
+        key = str(t).strip().upper().replace("/", "").replace("_", "")
+        mapped = {"MCQ": "MCQ", "TF": "TF", "TRUEFALSE": "TF"}.get(key)
+        if mapped:
+            allowed.add(mapped)
+    if not allowed:
+        raise ValueError("types must contain 'MCQ' and/or 'TF'.")
+    return allowed
+
+
 def generate_quiz(pages: list[dict], language: str = "en", num_questions: int = 10,
-                  llm=None, section_words: int = SECTION_WORDS, seed=None) -> dict:
+                  llm=None, section_words: int = SECTION_WORDS, seed=None,
+                  types: list[str] | None = None) -> dict:
     """
     pages         : process_lecture(...)["pages"]
     language      : "en" or "ar" (the language of the questions)
@@ -165,6 +215,7 @@ def generate_quiz(pages: list[dict], language: str = "en", num_questions: int = 
         raise ValueError('language must be "en" or "ar".')
     if not 1 <= num_questions <= 30:
         raise ValueError("num_questions must be between 1 and 30.")
+    allowed_types = _normalize_types(types)
 
     groups = group_pages(pages, section_words)
     if not groups:
@@ -197,9 +248,12 @@ def generate_quiz(pages: list[dict], language: str = "en", num_questions: int = 
         pool, seen = [], set()
         for raw in raw_questions if isinstance(raw_questions, list) else []:
             question = validate_question(raw, group_pages_text, rng)
-            key = _norm(question["text"]) if question else None
-            evidence_key = _norm(question["evidence"]) if question else None
-            if question is None or key in seen or evidence_key in used_evidence:
+            if question is None or question["type"] not in allowed_types:
+                rejected += 1
+                continue
+            key = _norm(question["text"])
+            evidence_key = _norm(question["evidence"])
+            if key in seen or evidence_key in used_evidence:
                 rejected += 1
                 continue
             seen.add(key)
@@ -216,8 +270,11 @@ def generate_quiz(pages: list[dict], language: str = "en", num_questions: int = 
     while len(picked) < num_questions and any(pools):
         for pool in pools:
             if pool and len(picked) < num_questions:
-                wanted = "TF" if (len(picked) + 1) % 3 == 0 else "MCQ"
-                chosen = next((item for item in pool if item["type"] == wanted), pool[0])
+                if allowed_types == {"MCQ", "TF"}:
+                    wanted = "TF" if (len(picked) + 1) % 3 == 0 else "MCQ"
+                    chosen = next((item for item in pool if item["type"] == wanted), pool[0])
+                else:
+                    chosen = pool[0]
                 pool.remove(chosen)
                 picked.append(chosen)
 

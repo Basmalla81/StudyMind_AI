@@ -85,7 +85,11 @@ def eval_rag(items, client, retriever, judge, k):
         latency = time.perf_counter() - t0
         answer = resp.get("answer", "")
         sources = resp.get("sources") or []
-        cited = [s["page"] for s in sources if s.get("page") is not None]
+        cited = [
+            s.get("page") if s.get("page") is not None else s.get("page_number")
+            for s in sources
+            if s.get("page") is not None or s.get("page_number") is not None
+        ]
         row = {"id": it.get("id"), "language": lang, "answerable": answerable, "question": it["question"],
                "answer": answer, "cited_pages": cited, "grounded": resp.get("grounded"),
                "latency": latency, "error": err}
@@ -93,7 +97,8 @@ def eval_rag(items, client, retriever, judge, k):
             chunks = retriever(it["question"], it["lecture_id"], k)
             retrieved, context, row["retrieval_source"] = [c["page"] for c in chunks], [c["text"] for c in chunks], "retriever"
         else:
-            retrieved, context, row["retrieval_source"] = cited, [s.get("snippet", "") for s in sources], "cited_pages_proxy"
+            snippets = [s.get("snippet") if s.get("snippet") is not None else s.get("content", "") for s in sources]
+            retrieved, context, row["retrieval_source"] = cited, snippets, "cited_pages_proxy"
         if answerable:
             row["false_refusal"] = float(resp.get("grounded") is False or err is not None)
             if rel:

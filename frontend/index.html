@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMind AI - Study smarter from your lectures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span>StudyMind AI</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#upload" data-t="navUpload">Upload</a>
+          <a href="index.html#recent" data-t="navLectures">Lectures</a>
+          <a href="index.html#features" data-t="navFeatures">Features</a>
+          <a href="about.html" data-t="navAbout">About</a>
+        </nav>
+        <select id="lang" class="nav-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+    <script src="js/site.js"></script>
+  </header>
+
+  <section class="hero-full">
+    <span class="pill" data-t="heroPill">Arabic &amp; English lectures</span>
+    <h1 data-t="heroTitle">Study smarter from your own lectures</h1>
+    <p data-t="heroLead">Upload a lecture PDF and get a structured summary, answers with page citations, and a quiz that finds what you need to review.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#upload" data-t="heroBtn">Upload a lecture</a>
+      <a class="btn btn-ghost-light" href="#features" data-t="heroExplore">Explore features</a>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div id="health-banner" class="health-banner" hidden></div>
+
+    <section id="upload" class="card upload-card">
+      <label class="dropzone" id="dropzone" for="file-input">
+        <input type="file" id="file-input" accept="application/pdf" hidden>
+        <div class="drop-icon" aria-hidden="true">📄</div>
+        <strong data-t="drop">Drag a PDF here or choose a file</strong>
+        <span id="file-name" class="muted" data-t="dropHint">PDF with selectable text, up to 50 MB</span>
+      </label>
+
+      <div class="field">
+        <label for="language" data-t="lecLang">Lecture language</label>
+        <select id="language">
+          <option value="auto" data-t="langAuto">Detect automatically</option>
+          <option value="English">English</option>
+          <option value="Arabic">العربية (Arabic)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button id="upload-btn" class="btn primary" type="button" disabled data-t="uploadBtn">Upload lecture</button>
+      </div>
+
+      <div id="upload-progress" class="upload-progress" hidden>
+        <div class="row" style="justify-content:space-between">
+          <span id="upload-step-text" data-t="uploading">Reading and indexing your lecture…</span>
+        </div>
+        <div class="progress-track"><div class="progress-indeterminate"></div></div>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="card upload-card" hidden>
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0" data-t="lecReady">Lecture ready</h2>
+        <span class="badge ok" data-t="indexedBadge">Indexed &amp; Ready</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="label" data-t="statFile">File</div><div class="val" id="r-file">-</div></div>
+        <div class="stat-box"><div class="label" data-t="statPages">Pages</div><div class="val" id="r-pages">-</div></div>
+        <div class="stat-box"><div class="label" data-t="statLang">Language</div><div class="val" id="r-language">-</div></div>
+        <div class="stat-box"><div class="label" data-t="statChunks">Chunks</div><div class="val" id="r-chunks">-</div></div>
+      </div>
+      <p id="r-warning" class="status warning" hidden></p>
+      <div class="row">
+        <a id="open-link" class="btn primary" href="#" data-t="openWorkspace">Open lecture workspace</a>
+        <button id="upload-another" class="btn" type="button" data-t="uploadAnother">Upload another PDF</button>
+      </div>
+    </section>
+
+    <section id="recent" class="card sub-card" hidden>
+      <div class="section-head">
+        <h2 data-t="recent">Your lectures</h2>
+        <span class="badge" id="lectures-count">0</span>
+      </div>
+      <ul id="lecture-list" class="list"></ul>
+    </section>
+
+    <section id="history-sec" class="card sub-card" hidden>
+      <div class="section-head">
+        <h2 data-t="quizHistory">Recent quiz results</h2>
+        <span class="badge" id="history-count">0</span>
+      </div>
+      <ul id="history-list" class="list"></ul>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title" data-t="featuresTitle">Everything you need in one place</h2>
+      <div class="grid4">
+        <div class="feature">
+          <div class="icon-box" aria-hidden="true">📝</div>
+          <h3 data-t="feat1Title">Smart summary</h3>
+          <p data-t="feat1Desc">Main topics, key points, definitions, and page-grounded sections in Arabic or English.</p>
+        </div>
+        <div class="feature">
+          <div class="icon-box" aria-hidden="true">💬</div>
+          <h3 data-t="feat2Title">Chat with citations</h3>
+          <p data-t="feat2Desc">Ask questions. Every answer comes from your lecture with exact page numbers.</p>
+        </div>
+        <div class="feature">
+          <div class="icon-box" aria-hidden="true">✅</div>
+          <h3 data-t="feat3Title">Instant quizzes</h3>
+          <p data-t="feat3Desc">Multiple choice and true/false questions generated and verified from the lecture.</p>
+        </div>
+        <div class="feature">
+          <div class="icon-box" aria-hidden="true">📊</div>
+          <h3 data-t="feat4Title">Performance analysis</h3>
+          <p data-t="feat4Desc">See your strong topics, weak areas, and exact lecture pages to revise.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 class="section-title" data-t="howTitle">How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3 data-t="step1Title">Upload PDF</h3>
+          <p data-t="step1Desc">Choose your lecture PDF in Arabic or English.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3 data-t="step2Title">AI reads &amp; indexes</h3>
+          <p data-t="step2Desc">Text, tables, and diagrams are cleaned and indexed by page.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3 data-t="step3Title">Start studying</h3>
+          <p data-t="step3Desc">Summarize, chat with citations, quiz yourself, and track mastery.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-t="footer">StudyMind AI &middot; Bilingual Lecture Study Assistant</footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>

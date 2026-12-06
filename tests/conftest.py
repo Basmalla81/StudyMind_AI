@@ -100,3 +100,37 @@ def isolated_multimodal_settings(tmp_path, monkeypatch):
     settings = Settings(assets_dir=str(tmp_path / "assets"), vision_enabled=False)
     monkeypatch.setattr(step_multimodal, "get_settings", lambda: settings)
     return settings
+
+
+@pytest.fixture(autouse=True)
+def isolated_test_db():
+    """Every API test gets a fresh in-memory SQLite DB with all tables created."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+    from sqlalchemy.pool import StaticPool
+
+    from db.database import get_db
+    from db.models import Base
+    import upload_server
+
+    engine = create_engine(
+        "sqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+
+    def override_get_db():
+        db = TestingSessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    upload_server.app.dependency_overrides[get_db] = override_get_db
+    try:
+        yield TestingSessionLocal
+    finally:
+        upload_server.app.dependency_overrides.pop(get_db, None)
+        engine.dispose()
